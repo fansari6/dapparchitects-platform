@@ -1,0 +1,15 @@
+{
+  "name": "dapparchitects-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "core/*",
+    "implantchain/*",
+    "dentalchain/*"
+  ],
+  "scripts": {
+    "test:all": "npm run test --workspaces",
+    "test:implantchain": "npm run test --workspace=implantchain/backend",
+    "test:dentalchain": "npm run test --workspace=dentalchain/backend"
+  }
+}
