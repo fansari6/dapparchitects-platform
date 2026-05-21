@@ -2,6 +2,7 @@
   "name": "dapparchitects-platform",
   "version": "1.0.0",
   "private": true,
+  "description": "DApp Architects — ImplantChain + DentalChain platform monorepo",
   "workspaces": [
     "core/*",
     "implantchain/*",

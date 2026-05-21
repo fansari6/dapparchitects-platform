@@ -1,0 +1,13 @@
+{
+  "name": "@dapparchitects/backend-shared",
+  "version": "1.0.0",
+  "description": "Shared backend utilities for ImplantChain and DentalChain",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.11.0",
+    "nodemailer": "^6.9.0",
+    "@sendgrid/mail": "^8.1.0"
+  }
+}

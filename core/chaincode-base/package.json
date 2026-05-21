@@ -1,0 +1,10 @@
+{
+  "name": "@dapparchitects/chaincode-base",
+  "version": "1.0.0",
+  "description": "Base chaincode functions shared by ImplantChain and DentalChain",
+  "main": "base-contract.js",
+  "dependencies": {
+    "fabric-contract-api": "^2.5.0",
+    "fabric-shim": "^2.5.0"
+  }
+}

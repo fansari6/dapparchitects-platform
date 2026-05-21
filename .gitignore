@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files — NEVER commit these
+.env
+.env.local
+.env.test
+**/.env
+**/.env.local
+**/.env.test
+
+# Build outputs
+**/dist/
+**/build/
+**/.next/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Fabric crypto material — never commit keys
+**/crypto-config/
+**/wallet/
+**/*.pem
+**/*.key
+
+# Coverage
+**/coverage/
+
+# Jest cache
+**/.jest-cache/
