@@ -1,6 +1,7 @@
 // @dapparchitects/backend-shared
 // Central export for all shared backend utilities
-export * from './auth/index.js';
-export * from './db/index.js';
-export * from './email/index.js';
-export * from './middleware/index.js';
+// Used by both ImplantChain and DentalChain
+
+export * from './db/db.js';
+export * from './email/email.js';
+export * from './middleware/auth.js';
