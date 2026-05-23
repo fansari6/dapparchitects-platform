@@ -68,7 +68,10 @@ ok "Docker is running"
 # ── Step 2: Kill existing backends ────────────────────────────
 info "Step 2: Stopping existing Node servers"
 pkill -f "node server.js" 2>/dev/null && warn "Stopped existing servers" || ok "No servers to stop"
-sleep 1
+# Also kill anything holding ports 4000/4001
+lsof -ti :4000 | xargs kill -9 2>/dev/null || true
+lsof -ti :4001 | xargs kill -9 2>/dev/null || true
+sleep 2
 
 # ── Step 3: Check Fabric network state ────────────────────────
 info "Step 3: Checking Fabric network"
@@ -178,10 +181,6 @@ fi
 info "Step 8: Starting DentalChain backend"
 cd "$DENTAL_BACKEND"
 
-TEST_NETWORK_DIR="$TEST_NETWORK" \
-FABRIC_CHANNEL=dentalchainchannel \
-FABRIC_CHAINCODE=dental \
-FABRIC_IDENTITY_OVERRIDE=Admin \
 node server.js > /tmp/dental-backend.log 2>&1 &
 DENTAL_PID=$!
 sleep 3
