@@ -105,6 +105,13 @@ if [ "$PEERS_UP" = false ]; then
     # Force chaincode deployment since network is fresh
     IMPLANT_CC_UP=false
     DENTAL_CC_UP=false
+
+    # Bootstrap identities for both projects
+    info "Step 4b: Bootstrapping Fabric identities"
+    IMPLANT_SCRIPTS="$HOME/Desktop/3-Blockchain-Projects/Latest-4-29-2026/implant-chain/backend/scripts"
+    DENTAL_SCRIPTS="$HOME/Desktop/3-Blockchain-Projects/Latest-4-29-2026/dental-chain/backend/scripts"
+    bash "$IMPLANT_SCRIPTS/bootstrap-identities.sh" > /tmp/implant-bootstrap.log 2>&1 && ok "ImplantChain identities bootstrapped" || warn "ImplantChain bootstrap failed — check /tmp/implant-bootstrap.log"
+    bash "$DENTAL_SCRIPTS/bootstrap-identities.sh"  > /tmp/dental-bootstrap.log  2>&1 && ok "DentalChain identities bootstrapped"  || warn "DentalChain bootstrap failed — check /tmp/dental-bootstrap.log" 
 else
     info "Step 4: Fabric network already up — skipping"
 
